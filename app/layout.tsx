@@ -12,9 +12,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Freelance Copilote · La prospection devient simple",
+  title: "Freelance Copilot · Un cap pour votre activité freelance",
   description:
-    "Trouve tes futurs clients et convertis 10 fois plus de prospects : listes analysées sur de vraies données, mails personnalisés, relances automatiques, suivi jusqu'à la signature.",
+    "Une première version d'un parcours freelance assisté par l'IA, de la prospection aux projets web. Livré en archive ZIP contenant un skill GPT, pour 50 000 FCFA en paiement unique.",
 };
 
 export default function RootLayout({

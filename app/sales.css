@@ -1,0 +1,589 @@
+/* ============================================================
+   Page de vente Freelance Copilote (gabarit sombre Systeme.io).
+   Tout est préfixé .sp-page : aucune règle ne fuit vers le reste
+   de l'application, qui garde sa charte claire (jaune / Montserrat).
+   ============================================================ */
+
+.sp-page {
+  --blue: #2861ff;
+  --muted: #a3b0c8;
+  min-height: 100vh;
+  background: #03050c;
+  color: #f5f7ff;
+  font-family: var(--font-inter), Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  text-align: left;
+  line-height: 1.55;
+  overflow: hidden;
+}
+.sp-page * {
+  box-sizing: border-box;
+}
+.sp-page a {
+  color: inherit;
+  text-decoration: none;
+}
+.sp-page .wrap {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* -------------------- navigation -------------------- */
+
+.sp-page .nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 22px auto 0;
+  padding: 10px 13px 10px 20px;
+  border: 1px solid #ffffff30;
+  border-radius: 99px;
+  background: #080c19dd;
+  box-shadow: 0 2px 14px #fff2 inset, 0 8px 30px #0008;
+}
+.sp-page .logo {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-size: 17px;
+  white-space: nowrap;
+}
+.sp-page .logo b {
+  color: #4b77ff;
+}
+.sp-page .links {
+  display: flex;
+  gap: 22px;
+  color: #c2cae0;
+  font-size: 12px;
+}
+.sp-page .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* -------------------- boutons -------------------- */
+
+.sp-page .btn {
+  display: inline-block;
+  border: 1px solid #4c75ff;
+  border-radius: 99px;
+  padding: 12px 22px;
+  background: #275dff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 28px #174dff55, 0 1px 3px #ffffff44 inset;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.sp-page .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px #275dff99;
+}
+.sp-page .btn:focus-visible {
+  outline: 3px solid #a9c2ff;
+  outline-offset: 3px;
+}
+.sp-page .btn.ghost {
+  background: #0a0d18;
+  border-color: #ffffff45;
+  box-shadow: 0 1px 6px #ffffff22 inset;
+}
+.sp-page .btn.small {
+  padding: 9px 16px;
+  white-space: nowrap;
+}
+
+/* -------------------- bouton d'achat animé -------------------- */
+
+.sp-page .buy {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.sp-page .btn-buy {
+  position: relative;
+  overflow: hidden;
+  padding: 17px 32px;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  border-color: #86a6ff;
+  background: linear-gradient(135deg, #2f67ff, #1c46d6);
+  animation: sp-buy-breathe 2.8s ease-in-out infinite;
+}
+/* reflet qui balaie le bouton */
+.sp-page .btn-buy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, #ffffff5c 50%, transparent 75%);
+  transform: translateX(-130%);
+  animation: sp-buy-shine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.sp-page .btn-buy .btn-price {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #d4e0ff;
+  letter-spacing: 0.02em;
+}
+/* en attente du lien de paiement : même présence visuelle, action neutre */
+.sp-page .btn-buy[disabled] {
+  opacity: 1;
+  cursor: not-allowed;
+}
+.sp-page .btn-buy[disabled]:hover {
+  transform: none;
+  box-shadow: 0 8px 28px #174dff55, 0 1px 3px #ffffff44 inset;
+}
+.sp-page .buy-note {
+  max-width: 330px;
+  color: #93a2c2;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+.sp-page .buy-note b {
+  color: #c6d3ee;
+}
+
+/* -------------------- héro -------------------- */
+
+.sp-page .hero {
+  position: relative;
+  text-align: center;
+  min-height: 590px;
+  padding: 105px 0 90px;
+}
+.sp-page .hero:before {
+  content: "";
+  position: absolute;
+  inset: -220px 0 auto;
+  height: 510px;
+  background: radial-gradient(ellipse at 50% 10%, #3159cb99 0, #0c1d55a6 31%, transparent 67%);
+  pointer-events: none;
+  animation: sp-glow 5s ease-in-out infinite alternate;
+}
+.sp-page .hero > * {
+  position: relative;
+}
+.sp-page .kicker {
+  display: inline-block;
+  color: #8caeff;
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.sp-page h1,
+.sp-page h2,
+.sp-page h3 {
+  color: #f7f8ff;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+}
+.sp-page h1 {
+  font-size: clamp(40px, 6.2vw, 78px);
+  max-width: 900px;
+  margin: 24px auto;
+  animation: sp-rise 1.1s both;
+}
+.sp-page h2 {
+  font-size: clamp(33px, 4.6vw, 58px);
+  margin: 0 0 20px;
+}
+.sp-page h3 {
+  font-size: 21px;
+  margin: 18px 0 10px;
+}
+.sp-page .lead {
+  max-width: 690px;
+  margin: 0 auto;
+  color: #b3bed3;
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.6;
+  animation: sp-rise 1.2s 0.15s both;
+}
+.sp-page .actions {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  animation: sp-rise 1.2s 0.3s both;
+}
+
+/* -------------------- bandeaux défilants -------------------- */
+
+.sp-page .strip {
+  border-top: 1px solid #ffffff12;
+  border-bottom: 1px solid #ffffff12;
+  padding: 18px 0;
+  color: #9eadd0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+/* Boucle sans saut NI vide à droite : la piste contient 8 séquences
+   identiques (MARQUEE_COPIES dans page.tsx) et se décale d'exactement
+   une séquence, soit 1/8 = 12.5 % de sa largeur réelle.
+   -50 % avec deux copies recollait bien, mais ne laissait plus qu'une
+   séquence devant l'écran en fin de cycle : d'où le trou sur grand écran. */
+.sp-page .marquee {
+  --shift: -12.5%;
+  display: flex;
+  width: max-content;
+  animation: sp-marquee 28s linear infinite;
+  will-change: transform;
+}
+.sp-page .marquee > span {
+  display: inline-block;
+  white-space: nowrap;
+}
+.sp-page .strip b {
+  color: #4e7dff;
+  padding: 0 18px;
+}
+.sp-page .bigline {
+  padding: 50px 0;
+  white-space: nowrap;
+  color: #213462;
+  font-size: clamp(36px, 6vw, 70px);
+  letter-spacing: -0.06em;
+  font-weight: 800;
+  overflow: hidden;
+}
+.sp-page .bigline .marquee {
+  animation-duration: 24s;
+}
+
+/* -------------------- sections -------------------- */
+
+.sp-page .section {
+  padding: 105px 0;
+}
+.sp-page .section p {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 670px;
+}
+.sp-page .statement {
+  max-width: 830px;
+  margin: auto;
+  font-size: clamp(27px, 3.6vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.35;
+}
+.sp-page .statement span {
+  color: #8ea6e9;
+}
+.sp-page .rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #234791, transparent);
+}
+
+/* -------------------- cartes -------------------- */
+
+.sp-page .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 48px;
+}
+.sp-page .card {
+  position: relative;
+  min-height: 245px;
+  padding: 26px;
+  border: 1px solid #ffffff19;
+  border-radius: 22px;
+  background: radial-gradient(circle at 20% 0, #183e8b55, transparent 48%), linear-gradient(145deg, #101b34, #080e1c);
+  box-shadow: 0 1px 12px #ffffff0c inset;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+.sp-page .card:hover {
+  transform: translateY(-6px);
+  border-color: #5680ff88;
+  box-shadow: 0 12px 40px #153b9866, 0 1px 12px #ffffff12 inset;
+}
+.sp-page .card.wide {
+  grid-column: span 2;
+}
+.sp-page .icon {
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  border: 1px solid #729aff55;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #234990, #0b1730);
+  color: #dce8ff;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 0 30px #2d5dff33;
+}
+.sp-page .card p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* -------------------- offre -------------------- */
+
+.sp-page .offer {
+  border: 1px solid #638cff88;
+  border-radius: 24px;
+  background: radial-gradient(circle at 0 0, #1d3e8955, transparent 55%), #0a1121;
+  box-shadow: 0 0 15px #4f78ff66, 0 0 45px #174bff33, inset 0 0 20px #ffffff0c;
+  padding: 42px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+.sp-page .offer p {
+  font-size: 15px;
+}
+.sp-page .price {
+  margin: 22px 0 6px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.sp-page .price b {
+  font-size: clamp(38px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  line-height: 1;
+}
+.sp-page .price i {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8fb0ff;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sp-page .list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.sp-page .list li {
+  padding: 13px 0;
+  border-bottom: 1px solid #ffffff16;
+  color: #c5d0e4;
+  font-size: 14px;
+}
+.sp-page .list li:before {
+  content: "✓";
+  color: #638fff;
+  margin-right: 12px;
+}
+
+/* -------------------- questions / fin -------------------- */
+
+.sp-page details {
+  border-bottom: 1px solid #ffffff22;
+  padding: 20px 0;
+}
+.sp-page summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.sp-page details p {
+  font-size: 14px;
+}
+.sp-page .end {
+  text-align: center;
+  padding: 70px 0 35px;
+  color: #8190aa;
+  font-size: 12px;
+}
+.sp-page .final {
+  text-align: center;
+  padding: 110px 0 50px;
+  background: radial-gradient(ellipse at 50% 100%, #142e78aa, transparent 65%);
+}
+.sp-page .final p {
+  margin: 0 auto 25px;
+}
+.sp-page .final .buy {
+  margin: 0 auto;
+}
+
+/* -------------------- animations -------------------- */
+
+@keyframes sp-rise {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+@keyframes sp-glow {
+  from {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes sp-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--shift, -12.5%));
+  }
+}
+@keyframes sp-buy-breathe {
+  0%,
+  100% {
+    box-shadow: 0 8px 28px #174dff66, 0 1px 3px #ffffff44 inset;
+  }
+  50% {
+    box-shadow: 0 10px 40px #3a74ffaa, 0 0 0 4px #2861ff28, 0 1px 3px #ffffff44 inset;
+  }
+}
+@keyframes sp-buy-shine {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .sp-page .reveal {
+    animation: sp-rise 1s both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+/* -------------------- mobile -------------------- */
+
+@media (max-width: 700px) {
+  .sp-page .links {
+    display: none;
+  }
+  .sp-page .hero {
+    min-height: 0;
+    padding: 70px 0;
+  }
+  .sp-page h1 {
+    font-size: clamp(34px, 9vw, 48px);
+  }
+  .sp-page h2 {
+    font-size: clamp(30px, 8vw, 42px);
+  }
+  .sp-page .statement {
+    font-size: clamp(27px, 7vw, 36px);
+  }
+  .sp-page .section {
+    padding: 70px 0;
+  }
+  .sp-page .grid,
+  .sp-page .offer {
+    grid-template-columns: 1fr;
+  }
+  .sp-page .card.wide {
+    grid-column: auto;
+  }
+  .sp-page .offer {
+    padding: 25px;
+  }
+  .sp-page .card {
+    min-height: 0;
+  }
+  .sp-page .actions .btn,
+  .sp-page .buy,
+  .sp-page .btn-buy {
+    width: 100%;
+  }
+}
+
+/* -------------------- animations réduites -------------------- */
+/* Rien ne bouge, mais les boutons d'achat gardent leur présence :
+   le relief et le halo deviennent fixes au lieu d'être animés. */
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-page *,
+  .sp-page *:before,
+  .sp-page *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .sp-page .marquee {
+    transform: none !important;
+  }
+  .sp-page .btn-buy::after {
+    display: none;
+  }
+  .sp-page .btn-buy {
+    box-shadow: 0 0 0 3px #86a6ff, 0 10px 34px #174dff88, 0 1px 3px #ffffff44 inset;
+  }
+  .sp-page .btn:hover {
+    transform: none;
+  }
+}
+
+/* Dans l'offre, la colonne est alignée à gauche : le bloc d'achat suit. */
+.sp-page .offer .buy {
+  align-items: flex-start;
+  margin-top: 18px;
+}
+.sp-page .offer .buy-note {
+  text-align: left;
+}
+@media (max-width: 700px) {
+  .sp-page .offer .buy,
+  .sp-page .offer .buy-note {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* Barre de navigation sur mobile : la place manque pour trois éléments.
+   On garde le logo et la connexion ; « Découvrir » est repris par le
+   bouton du héro, juste en dessous. */
+@media (max-width: 700px) {
+  .sp-page .nav {
+    padding: 9px 10px 9px 16px;
+  }
+  .sp-page .logo {
+    font-size: 14px;
+  }
+  .sp-page .nav-cta {
+    display: none;
+  }
+}
+
+/* Les paragraphes de l'offre se touchaient : ils portent maintenant
+   leur propre respiration, et la liste s'en détache. */
+.sp-page .offer p {
+  margin: 0 0 14px;
+}
+.sp-page .offer .list {
+  margin: 14px 0 18px;
+}
