@@ -1,9 +1,8 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Base du site. La page de vente apporte le reste dans sales.css,
+   entièrement préfixé .sp-page. */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {
@@ -11,21 +10,22 @@ html {
 }
 
 body {
-  @apply bg-canvas text-ink antialiased;
-  font-feature-settings: "ss01" on, "cv01" on;
+  margin: 0;
+  background: #03050c;
+  color: #f5f7ff;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Discreet scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #d8d5cd transparent;
+  scrollbar-color: #233055 transparent;
 }
 *::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 *::-webkit-scrollbar-thumb {
-  background: #d8d5cd;
+  background: #233055;
   border-radius: 999px;
 }
 *::-webkit-scrollbar-track {
@@ -33,12 +33,6 @@ body {
 }
 
 ::selection {
-  background: #fff9c2;
-  color: #17161c;
-}
-
-input,
-textarea,
-select {
-  font-family: inherit;
+  background: #275dff;
+  color: #ffffff;
 }

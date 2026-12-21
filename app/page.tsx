@@ -1,5 +1,3 @@
-"use client";
-
 /* ============================================================
    Page de vente Freelance Copilot.
    Design repris du gabarit Systeme.io (sombre, bleu, Inter).
@@ -12,15 +10,12 @@
    démontré pour ce livrable, et l'autonomie avec Skydive reste
    à valider en conditions réelles.
 
-   L'ancienne page claire est conservée dans
-   _archive/page-de-vente-v1/ et reste restaurable en une commande.
+   Le site ne contient plus que cette page : l'application de
+   prospection et ses comptes ont été retirés le 21 décembre 2026.
+   Tout reste récupérable dans l'historique Git, au commit be50e09.
    ============================================================ */
 
-import { useEffect, useState } from "react";
 import { Inter } from "next/font/google";
-import { useRouter } from "next/navigation";
-import { useAuth } from "@/components/auth/AuthProvider";
-import AuthModal, { type AuthView } from "@/components/auth/AuthModal";
 import "./sales.css";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "600", "700", "800"], variable: "--font-inter" });
@@ -86,20 +81,6 @@ function BuyButton({ libelle }: { libelle: string }) {
 }
 
 export default function PageDeVente() {
-  const [authView, setAuthView] = useState<AuthView | null>(null);
-  const { user } = useAuth();
-  const router = useRouter();
-
-  /* Filet de sécurité conservé de l'ancienne page : si la session arrive
-     par les jetons du lien de confirmation, on file dans l'espace membre. */
-  useEffect(() => {
-    if (user && window.location.hash.includes("access_token")) {
-      router.replace("/dashboard");
-    }
-  }, [user, router]);
-
-  const ouvrirConnexion = () => (user ? router.push("/dashboard") : setAuthView("login"));
-
   return (
     <main className={`sp-page ${inter.variable}`}>
       <div className="wrap">
@@ -113,10 +94,7 @@ export default function PageDeVente() {
             <a href="#offre">L&apos;offre</a>
           </div>
           <div className="nav-actions">
-            <button type="button" className="btn ghost small" onClick={ouvrirConnexion}>
-              {user ? "Mon espace" : "Connexion"}
-            </button>
-            <a className="btn small nav-cta" href="#offre">
+            <a className="btn small" href="#offre">
               Découvrir →
             </a>
           </div>
@@ -339,8 +317,6 @@ export default function PageDeVente() {
           <div className="end">FREELANCE COPILOT · Une première version à découvrir</div>
         </div>
       </section>
-
-      <AuthModal open={authView !== null} view={authView ?? "login"} onClose={() => setAuthView(null)} />
     </main>
   );
 }

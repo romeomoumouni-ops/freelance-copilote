@@ -564,18 +564,13 @@
   }
 }
 
-/* Barre de navigation sur mobile : la place manque pour trois éléments.
-   On garde le logo et la connexion ; « Découvrir » est repris par le
-   bouton du héro, juste en dessous. */
+/* Barre de navigation resserrée sur mobile. */
 @media (max-width: 700px) {
   .sp-page .nav {
     padding: 9px 10px 9px 16px;
   }
   .sp-page .logo {
     font-size: 14px;
-  }
-  .sp-page .nav-cta {
-    display: none;
   }
 }
 
